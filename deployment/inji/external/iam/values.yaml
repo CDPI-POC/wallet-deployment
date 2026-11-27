@@ -1,5 +1,19 @@
-# Refrain from fixing docker tags. Instead use the appropriate chart version, while helm install
-# Latest Helm chart of Bitnami uses Keycloak 18+ 
+
+# Keycloak 16.1.1 - Technoforte custom image
+image:
+  registry: docker.io
+  repository: technoforte2023/mosip-artemis-keycloak
+  tag: tf_nira_dev
+  pullPolicy: IfNotPresent
+
+# Keycloak PostgreSQL - Technoforte custom image
+postgresql:
+  enabled: true
+  image:
+    registry: docker.io
+    repository: technoforte2023/keycloak-postgresql
+    tag: dev
+    pullPolicy: IfNotPresent
 
 service:
   type: ClusterIP
@@ -10,9 +24,7 @@ auth:
 extraEnvVars:
   - name: KEYCLOAK_EXTRA_ARGS
     value: "-Dkeycloak.profile.feature.upload_scripts=enabled"
-    #value: "-Dkeycloak.profile.feature.upload_scripts=enabled -Dkeycloak.import=/config/realm-mosip.json"
 
-## Disable ingress as we use Istio
 ingress:
   enabled: false
   hostname:
@@ -23,14 +35,11 @@ proxyAddressForwarding: true
 
 replicaCount: 1
 
-# Enable if replicaCount > 1
 serviceDiscovery:
   enabled: true
 
 resources:
   limits: {}
-  #   cpu: 250m
-  #   memory: 1Gi
   requests:
     cpu: 200m
     memory: 1000Mi
@@ -38,10 +47,11 @@ resources:
 rbac:
   create: true
   rules:
-  - apiGroups:
-    - ""
-    resources:
-    - pods
-    verbs:
-    - get
-    - list
+    - apiGroups:
+        - ""
+      resources:
+        - pods
+      verbs:
+        - get
+        - list
+

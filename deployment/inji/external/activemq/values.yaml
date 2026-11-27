@@ -5,3 +5,9 @@ istio:
   ingressController:
     name: ingressgateway-internal
   prefix: /
+
+persistence:
+  enabled: true
+  storageClass: local-path
+  accessMode: ReadWriteOnce
+  size: 8Gi
