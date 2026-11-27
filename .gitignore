@@ -4,3 +4,4 @@ deployment/inji/inji-oneclick-complete/sources/
 *.key
 *.p12
 .env
+/deployment/inji/external/postgres/config.env

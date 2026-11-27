@@ -1,0 +1,42 @@
+clusterDomain: cluster.local
+logRetentionBytes: _1073741824
+defaultReplicationFactor: 1
+offsetsTopicReplicationFactor: 1
+transactionStateLogReplicationFactor: 1
+transactionStateLogMinIsr: 1
+numPartitions: 20
+replicaCount: 1
+sidecars: {}
+autoCreateTopicsEnable: true
+# CAUTION: Option to delete topics should be disabled in production. 
+deleteTopicEnable: true
+
+persistence:
+  enabled: true
+  storageClass: local-path
+  accessModes:
+    - ReadWriteOnce
+  size: 8Gi
+
+zookeeper:
+  replicaCount: 1
+  persistence:
+    enabled: true
+    storageClass: local-path
+    size: 2Gi
+
+resources:
+  limits: {}
+  #   cpu: 250m
+  #   memory: 1Gi
+  requests: 
+    cpu: 200m
+    memory: 2000Mi
+
+startupProbe:
+  enabled: true
+  initialDelaySeconds: 30
+  periodSeconds: 10
+  timeoutSeconds: 1
+  failureThreshold: 30
+  successThreshold: 1
